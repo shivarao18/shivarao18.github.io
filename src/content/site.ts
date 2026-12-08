@@ -1,29 +1,28 @@
 /**
  * Portfolio content. Edit this file to change copy, metrics, and links.
  *
- * Private repositories stay as the TODO constants below. Do not replace
- * them with a guessed URL.
+ * The SLM repository stays as the TODO constant below. Do not replace
+ * it with a guessed URL. Do not add a phone number or a second email.
  */
 
 export const SITE_URL = "https://shivarao18.github.io";
 
-export const EMAIL = "shivathummanapalli13@gmail.com";
+export const EMAIL = "shiva.thummanapalli@gmail.com";
 
 export const GITHUB_URL = "https://github.com/shivarao18";
 
-export const LINKEDIN_URL = "https://www.linkedin.com/in/shivakumarrt";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/shivathummanapalli";
 
 export const RESUME_PATH = "/Shiva_Thummanapalli_Resume.pdf";
 
 export const CODING_AGENT_REPO_URL = "https://github.com/shivarao18/actix_autoGPT";
 
-/** Private repository. TODO: replace with the public URL when it can be shared. */
-export const SMARTSPEND_REPO_URL = "TODO" as const;
+export const SMARTSPEND_REPO_URL = "https://github.com/shivarao18/SmartSpend";
 
 /** Private repository. TODO: replace with the public URL when it can be shared. */
 export const SLM_REPO_URL = "TODO" as const;
 
-export type TodoHref = typeof SMARTSPEND_REPO_URL;
+export type TodoHref = typeof SLM_REPO_URL;
 
 export type Result = {
   label: string;
@@ -52,6 +51,7 @@ export type Role = {
   title: string;
   dates: string;
   location?: string;
+  bullets: string[];
 };
 
 export type SkillGroup = {
@@ -67,31 +67,62 @@ export type Degree = {
 };
 
 export const person = {
-  name: "Shiva Kumar Thummanapalli",
-  headline: "AI/ML Engineer: RAG retrieval, LLM evals, fine-tuning & inference",
+  name: "Shiva Thummanapalli",
+  headline: "Software Engineer with an AI/ML focus",
   pitch:
-    "Applied ML for US engineering roles. I work on RAG retrieval, LLM evaluation, fine-tuning, and inference, and the measurements are on this page.",
-  audience: "Open to US AI/ML engineering roles in applied ML, LLM/RAG, inference, and agents.",
+    "I build production services, ML pipelines, and RAG systems. The measurements are on this page.",
+  audience: "Software Engineer, Scholarship Auditions",
 } as const;
 
 export const proof = [
   { value: "95% Hit@5", detail: "SmartSpend retrieval" },
   { value: "0.94 MRR", detail: "SmartSpend retrieval" },
-  { value: "30% to 70%", detail: "Hard-paraphrase accuracy at 14 ms P95" },
+  { value: "500 ms to 200 ms", detail: "SmartSpend p95 latency" },
   { value: "32 to 1", detail: "Model calls in a burst. Locust: 11,074 requests, 0 failures" },
 ] as const;
 
 export const roles: Role[] = [
   {
+    company: "Scholarship Auditions",
+    title: "Software Engineer",
+    dates: "Oct 2026 – Present",
+    bullets: [
+      "Built Python/Django services and REST APIs for internal and third-party integrations, reducing integration failures by 35%.",
+      "Designed SQL and Python data workflows for high-volume applicant and evaluation data, cutting retrieval latency by 40%.",
+      "Automated manual engineering and ops tasks with scripts and internal tools, saving ~12 hours per week.",
+      "Hardened AWS deployments and background jobs; resolved production defects via log analysis, restoring service within SLA.",
+    ],
+  },
+  {
     company: "UnitedHealth Group",
     title: "AI/ML Engineer",
-    dates: "May 2025 to present",
-    location: "Remote",
+    dates: "May 2025 – Mar 2026",
+    bullets: [
+      "Delivered end-to-end ML pipelines (Scikit-learn, PyTorch, TensorFlow) on claims, provider, and member data, improving model accuracy by 18% over baseline.",
+      "Built enterprise LLM apps (LangChain, RAG, vector DBs), cutting manual query-handling time by 89%.",
+      "Built a two-stage hybrid retrieval engine in PostgreSQL (BM25 + pgvector HNSW) with calibrated Reciprocal Rank Fusion.",
+      "Orchestrated Airflow workflows and built Power BI/Tableau dashboards, cutting reporting from 8 hours to under 30 minutes; supported 50+ Agile releases, raising on-time delivery from 85% to 95%.",
+    ],
   },
   {
     company: "Worksmart Technologies",
-    title: "Software Engineer, ML & Data Systems",
-    dates: "Dec 2022 to Jul 2024",
+    title: "Machine Learning Engineer",
+    dates: "Jul 2023 – Jun 2024",
+    bullets: [
+      "Deployed an X-Learner uplift model (LightGBM + CausalML) that lifted cart-recovery conversion by 16% and saved $110K in promotional margin.",
+      "Engineered an event-driven serverless pipeline (S3, SQS, Lambda) that classified 30,000+ multi-vendor records weekly.",
+      "Cut MTTR from 7 hours to under 2 across 500+ incidents via automated retries, orphan cleanup, and 90%+ test coverage (pytest, Moto, Hypothesis).",
+      "Built LLM review agents (Qwen-3, GPT-OSS) and an RL-driven dynamic pricing system that improved CTR by 8–10%.",
+    ],
+  },
+  {
+    company: "Coincent.ai",
+    title: "Full-Stack Developer (Intern)",
+    dates: "Jul 2022 – Oct 2022",
+    bullets: [
+      "Built React.js/Python e-commerce features, incl. JWT auth that cut auth-related support tickets by ~25%; added async processing (~30% faster at peak).",
+      "Integrated MongoDB and Redis caching (~40% fewer redundant queries); containerized services with Docker; wrote Cypress end-to-end tests.",
+    ],
   },
 ];
 
@@ -100,31 +131,30 @@ export const projects: Project[] = [
     slug: "smartspend",
     index: "01",
     title: "SmartSpend",
-    summary: "AI financial agent. Retrieval, paraphrase robustness, tail latency, and a PII test suite.",
+    summary:
+      "AI-powered financial agent. A RAG pipeline over transactions, an AOP PII-redaction interceptor, and Redis caching.",
     problem:
-      "A financial agent is only useful when the right context comes back for a reworded question, the tail stays fast, and personal data does not leak into the answer.",
+      "A financial agent is only useful when the right transactions come back for a natural-language question, personal data stays out of the answer, and the tail stays fast.",
     approach: [
-      "Retrieval is scored with Hit@5 and mean reciprocal rank, including a hard-paraphrase set.",
-      "A Redis cache cut P95 latency by 7x.",
-      "A PII suite covers 68 test cases.",
+      "A RAG pipeline semantically chunks transactions for natural-language queries, reaching 90%+ retrieval accuracy.",
+      "Retrieval on this page is also scored with Hit@5 and mean reciprocal rank, including a hard-paraphrase set where accuracy moved from 30% to 70%.",
+      "An AOP-based PII-redaction interceptor is covered by 68 test cases.",
+      "Redis caching cut p95 latency from 500 ms to 200 ms.",
     ],
-    stack: ["Redis"],
+    stack: ["Java", "Spring Boot", "React", "Spring AI", "PostgreSQL (pgvector)", "Redis"],
     results: [
       { label: "Hit@5", value: "95%" },
       { label: "MRR", value: "0.94" },
-      {
-        label: "Hard-paraphrase accuracy",
-        value: "30% to 70%",
-        detail: "At 14 ms P95",
-      },
-      { label: "Redis tail latency", value: "P95 cut 7x" },
-      { label: "PII tests", value: "68 cases" },
+      { label: "Retrieval accuracy", value: "90%+", detail: "Natural-language queries" },
+      { label: "Hard-paraphrase accuracy", value: "30% to 70%" },
+      { label: "Redis p95 latency", value: "500 ms to 200 ms" },
+      { label: "PII tests", value: "68 cases", detail: "AOP-based redaction interceptor" },
     ],
     links: [
       {
-        label: "Repository",
+        label: "GitHub",
         href: SMARTSPEND_REPO_URL,
-        todo: true,
+        external: true,
       },
     ],
   },
@@ -132,20 +162,22 @@ export const projects: Project[] = [
     slug: "autonomous-coding-agent",
     index: "02",
     title: "Autonomous coding agent",
-    summary: "Rust multi-agent system with an eval and regression framework: LLM-as-judge and trajectory replay.",
+    summary:
+      "Rust multi-agent system that turns natural-language specs into verified Actix-web services, with an eval and regression framework.",
     problem:
-      "A coding agent is hard to trust unless a run can be scored, and replayed, when the model, the prompt, or the tool schema changes.",
+      "A coding agent is hard to trust unless a run can be scored, traced, and replayed when the model or the prompt changes.",
     approach: [
-      "A Rust multi-agent system takes a natural-language spec through generation and checks.",
-      "The eval framework pairs deterministic scores with an LLM-as-judge.",
-      "Trajectory replay is the regression path across model, prompt, and tool-schema versions.",
+      "A Rust multi-agent system (Manager, Architect, Backend Developer) turns a natural-language spec into a verified Actix-web service.",
+      "An LLM-as-a-judge eval framework records runs with OpenTelemetry tracing.",
+      "A trajectory-replay regression harness clusters failure modes across model and prompt versions.",
     ],
-    stack: ["Rust", "LLM-as-judge", "Trajectory replay", "Eval and regression framework"],
+    stack: ["Python", "Rust", "Tokio", "LangChain", "DeepEval", "OpenTelemetry", "Actix-web"],
     results: [
       {
         label: "What is measured",
         value: "Eval and regression framework",
-        detail: "Deterministic scores, an LLM-as-judge, and trajectory replay. No extra score is claimed on this page.",
+        detail:
+          "LLM-as-a-judge, OpenTelemetry tracing, and trajectory replay. No extra score is claimed on this page.",
       },
     ],
     links: [
@@ -161,7 +193,7 @@ export const projects: Project[] = [
     index: "03",
     title: "SLM tool-calling fine-tune and vLLM serving",
     summary:
-      "QLoRA fine-tune of Qwen2.5-3B, served with vLLM guided JSON behind FastAPI and a Redis single-flight lock.",
+      "In progress. QLoRA fine-tune of Qwen2.5-3B, served with vLLM guided JSON behind FastAPI and a Redis single-flight lock. No accuracy claims: GPU eval numbers are not measured yet.",
     problem:
       "A small tool-calling model needs a stratified fine-tune, loss that ignores the prompt, and a serving path that does not stampede the GPU when the same request arrives many times at once.",
     approach: [
@@ -173,6 +205,11 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "PyTorch", "PEFT/QLoRA", "TRL", "vLLM", "FastAPI", "Redis"],
     results: [
+      {
+        label: "Status",
+        value: "In progress",
+        detail: "GPU eval numbers are not measured yet. This page claims no accuracy.",
+      },
       {
         label: "Training slice",
         value: "15k stratified rows",
@@ -213,19 +250,22 @@ export const projects: Project[] = [
     slug: "train-delay-forecasting",
     index: "04",
     title: "Uncertainty-aware train-delay forecasting",
-    summary: "Accepted ASEE conference paper on conformal prediction, CQR, and TreeSHAP for train-delay forecasts.",
+    summary:
+      "Accepted ASEE paper. Conformalized quantile regression on the RIDE benchmark, with TreeSHAP on interval width.",
     problem:
       "A single delay number does not say whether the forecast is reliable enough to use. The work treats uncertainty as part of the prediction.",
     approach: [
-      "Conformal prediction builds intervals around the forecast.",
-      "Conformalized quantile regression (CQR) lets the interval width change with the prediction.",
-      "TreeSHAP attributes the forecast to input features.",
+      "A conformalized quantile regression pipeline (XGBoost, MAPIE) trains on the ~7.3 GB RIDE benchmark and produces adaptive 80% and 90% prediction intervals.",
+      "Conditional coverage is audited under congestion and cascading delays.",
+      "TreeSHAP explains why an interval widens.",
     ],
-    stack: ["Conformal prediction", "CQR", "TreeSHAP"],
+    stack: ["Python", "XGBoost", "MAPIE", "SHAP", "TreeSHAP"],
     results: [
+      { label: "Publication", value: "ASEE (Accepted)" },
       {
-        label: "Publication",
-        value: "Accepted ASEE conference paper",
+        label: "Prediction intervals",
+        value: "Adaptive 80% and 90%",
+        detail: "Conformalized quantile regression on the ~7.3 GB RIDE benchmark",
       },
     ],
     links: [],
@@ -234,45 +274,66 @@ export const projects: Project[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    name: "LLM systems",
-    items: ["RAG retrieval", "LLM evaluation", "Fine-tuning", "Inference", "Agents", "LLM-as-judge"],
+    name: "Languages",
+    items: ["Python", "Java", "Rust", "SQL", "JavaScript"],
   },
   {
-    name: "Training",
-    items: ["Python", "PyTorch", "PEFT/QLoRA", "TRL"],
-  },
-  {
-    name: "Serving",
-    items: ["vLLM", "FastAPI", "Redis", "Guided JSON decoding"],
-  },
-  {
-    name: "Evaluation and reliability",
+    name: "ML / AI",
     items: [
-      "BFCL-style harnesses",
-      "Trajectory replay",
-      "Locust",
-      "Conformal prediction",
-      "CQR",
-      "TreeSHAP",
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "LightGBM",
+      "XGBoost",
+      "CausalML",
+      "SHAP",
+      "LangChain",
+      "Spring AI",
+      "RAG",
+      "pgvector",
+      "DeepEval",
     ],
   },
   {
-    name: "Languages",
-    items: ["Python", "Rust"],
+    name: "Backend & Data",
+    items: [
+      "Django",
+      "Spring Boot",
+      "Actix-web",
+      "REST APIs",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Apache Airflow",
+    ],
+  },
+  {
+    name: "Cloud & Testing",
+    items: [
+      "AWS (Lambda, S3, SQS)",
+      "Docker",
+      "OpenTelemetry",
+      "pytest",
+      "Hypothesis",
+      "Cypress",
+      "Power BI",
+      "Tableau",
+    ],
   },
 ];
 
 export const education: Degree[] = [
   {
     school: "University of Florida",
-    credential: "M.S. Computer Science",
+    credential: "M.S. in Computer Science",
     detail: "GPA 3.9",
-    date: "May 2026",
+    date: "Aug 2024 – May 2026",
   },
   {
     school: "Guru Ghasidas Vishwavidyalaya",
-    credential: "B.Tech, Computer Science and Engineering",
+    credential: "B.Tech in Computer Science & Engineering",
     detail: "GPA 3.8",
+    date: "Jul 2020 – May 2024",
   },
 ];
 

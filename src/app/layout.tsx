@@ -5,19 +5,20 @@ import { Header } from "@/components/header";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, person, SITE_URL } from "@/content/site";
 import "./globals.css";
 
-const description = `${person.name} is an AI/ML engineer for US roles in RAG retrieval, LLM evaluation, fine-tuning, and inference. SmartSpend retrieval is 95% Hit@5 and 0.94 MRR.`;
+const description = `${person.name} is a software engineer with an AI/ML focus. SmartSpend retrieval is 95% Hit@5 and 0.94 MRR.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${person.name} — AI/ML Engineer`,
+    default: `${person.name} — Software Engineer`,
     template: `%s — ${person.name}`,
   },
   description,
   applicationName: person.name,
   authors: [{ name: person.name, url: SITE_URL }],
   keywords: [
-    "Shiva Kumar Thummanapalli",
+    "Shiva Thummanapalli",
+    "Software engineer",
     "AI/ML engineer",
     "RAG",
     "LLM evaluation",
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: `${person.name} — AI/ML Engineer`,
+    title: `${person.name} — Software Engineer`,
     description,
     siteName: person.name,
     images: [
@@ -38,13 +39,13 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `${person.name}, AI/ML engineer. RAG retrieval, LLM evals, fine-tuning and inference.`,
+        alt: `${person.name}, software engineer with an AI/ML focus.`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${person.name} — AI/ML Engineer`,
+    title: `${person.name} — Software Engineer`,
     description,
     images: ["/og.png"],
   },
@@ -64,7 +65,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: person.name,
-  jobTitle: "AI/ML Engineer",
+  jobTitle: "Software Engineer",
   description: person.pitch,
   email: `mailto:${EMAIL}`,
   url: `${SITE_URL}/`,

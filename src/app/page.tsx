@@ -67,9 +67,9 @@ export default function HomePage() {
             Experience
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            Two roles. Measured project results are in the case studies, taken from the resume.
+            Roles and results from the resume. Project measurements are in the case studies.
           </p>
-          <ol className="mt-8 grid gap-4 md:grid-cols-2">
+          <ol className="mt-8 grid gap-4">
             {roles.map((role) => (
               <li key={role.company} className="rounded-2xl border border-border bg-card p-6">
                 <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">{role.dates}</p>
@@ -78,6 +78,11 @@ export default function HomePage() {
                   {role.company}
                   {role.location ? ` · ${role.location}` : ""}
                 </p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">
+                  {role.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>
@@ -116,7 +121,7 @@ export default function HomePage() {
           <h2 id="skills-heading" className="font-serif text-3xl text-foreground">
             Skills
           </h2>
-          <p className="mt-3 max-w-2xl text-muted">The tools behind the case studies.</p>
+          <p className="mt-3 max-w-2xl text-muted">Languages, ML, backend, and cloud tools from the resume.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {skillGroups.map((group) => (
               <section key={group.name} aria-labelledby={`skill-${group.name.replace(/\s+/g, "-").toLowerCase()}`} className="rounded-2xl border border-border bg-card p-6">
@@ -162,7 +167,7 @@ export default function HomePage() {
             Contact
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            For US AI/ML engineering roles. The resume, GitHub, and LinkedIn are the fastest way in.
+            Software Engineer with an AI/ML focus. The resume, GitHub, and LinkedIn are the fastest way in.
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             <li>
@@ -191,7 +196,9 @@ export default function HomePage() {
                 rel="noopener noreferrer"
               >
                 <span className="block text-sm text-muted">LinkedIn</span>
-                <span className="mt-1 block font-semibold text-foreground">linkedin.com/in/shivakumarrt</span>
+                <span className="mt-1 block font-semibold text-foreground">
+                  {LINKEDIN_URL.replace(/^https:\/\/(www\.)?/, "")}
+                </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
