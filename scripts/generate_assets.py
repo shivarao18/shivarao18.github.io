@@ -50,10 +50,10 @@ def write_og() -> None:
         font=font(SANS, 28),
         fill=MUTED,
     )
-    draw.text((72, 420), "95% Hit@5", font=font(SANS_BOLD, 32), fill=CREAM)
-    draw.text((340, 420), "0.94 MRR", font=font(SANS_BOLD, 32), fill=CREAM)
-    draw.text((600, 420), "500 to 200 ms", font=font(SANS_BOLD, 32), fill=CREAM)
-    draw.text((72, 490), "SmartSpend retrieval and p95 latency", font=font(SANS, 26), fill=MUTED)
+    draw.text((72, 420), "0.95 Hit@5", font=font(SANS_BOLD, 32), fill=CREAM)
+    draw.text((340, 420), "0.938 MRR", font=font(SANS_BOLD, 32), fill=CREAM)
+    draw.text((620, 420), "25.9 to 3.5 ms", font=font(SANS_BOLD, 32), fill=CREAM)
+    draw.text((72, 490), "SmartSpend retrieval and summary p95", font=font(SANS, 26), fill=MUTED)
     image.save(PUBLIC / "og.png", optimize=True)
 
 

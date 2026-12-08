@@ -75,9 +75,9 @@ export const person = {
 } as const;
 
 export const proof = [
-  { value: "95% Hit@5", detail: "SmartSpend retrieval" },
-  { value: "0.94 MRR", detail: "SmartSpend retrieval" },
-  { value: "500 ms to 200 ms", detail: "SmartSpend p95 latency" },
+  { value: "0.95 Hit@5", detail: "SmartSpend retrieval" },
+  { value: "0.938 MRR", detail: "SmartSpend retrieval" },
+  { value: "25.9 ms to 3.5 ms", detail: "SmartSpend summary p95, about 7x" },
   { value: "32 to 1", detail: "Model calls in a burst. Locust: 11,074 requests, 0 failures" },
 ] as const;
 
@@ -132,23 +132,32 @@ export const projects: Project[] = [
     index: "01",
     title: "SmartSpend",
     summary:
-      "AI-powered financial agent. A RAG pipeline over transactions, an AOP PII-redaction interceptor, and Redis caching.",
+      "AI-powered financial agent. Retrieval over 100 queries, a Redis write-through summary cache, and 104 unit tests plus 5 Testcontainers tests.",
     problem:
       "A financial agent is only useful when the right transactions come back for a natural-language question, personal data stays out of the answer, and the tail stays fast.",
     approach: [
-      "A RAG pipeline semantically chunks transactions for natural-language queries, reaching 90%+ retrieval accuracy.",
-      "Retrieval on this page is also scored with Hit@5 and mean reciprocal rank, including a hard-paraphrase set where accuracy moved from 30% to 70%.",
-      "An AOP-based PII-redaction interceptor is covered by 68 test cases.",
-      "Redis caching cut p95 latency from 500 ms to 200 ms.",
+      "A RAG pipeline with a TinyBERT reranker scores 100 natural-language queries: Hit@5 0.95, Hit@1 0.93, and MRR 0.938.",
+      "Hard-paraphrase Hit@5 moves from 0.30 to 0.70. Reranked retrieval p95 is 14.4 ms.",
+      "The suite is 104 unit tests and 5 Testcontainers tests, including an AOP-based PII-redaction interceptor.",
+      "k6, 20 VUs for 20 seconds and 0 failures, measures summary p95 at 25.9 ms with the cache bypassed and 3.5 ms with the Redis write-through cache, about 7x. Medians are 14.8 ms and 1.7 ms.",
     ],
     stack: ["Java", "Spring Boot", "React", "Spring AI", "PostgreSQL (pgvector)", "Redis"],
     results: [
-      { label: "Hit@5", value: "95%" },
-      { label: "MRR", value: "0.94" },
-      { label: "Retrieval accuracy", value: "90%+", detail: "Natural-language queries" },
-      { label: "Hard-paraphrase accuracy", value: "30% to 70%" },
-      { label: "Redis p95 latency", value: "500 ms to 200 ms" },
-      { label: "PII tests", value: "68 cases", detail: "AOP-based redaction interceptor" },
+      { label: "Hit@5", value: "0.95", detail: "100 queries with the TinyBERT reranker" },
+      { label: "Hit@1", value: "0.93", detail: "Same 100 queries" },
+      { label: "MRR", value: "0.938" },
+      {
+        label: "Hard-paraphrase Hit@5",
+        value: "0.30 to 0.70",
+        detail: "Reranked p95 14.4 ms",
+      },
+      {
+        label: "Summary p95",
+        value: "25.9 ms to 3.5 ms",
+        detail: "k6, 20 VUs for 20 s, 0 failures. Postgres with the cache bypassed, then Redis. About 7x.",
+      },
+      { label: "Summary median", value: "14.8 ms to 1.7 ms" },
+      { label: "Tests", value: "104 unit, 5 Testcontainers" },
     ],
     links: [
       {

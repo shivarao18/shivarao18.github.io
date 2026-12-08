@@ -43,11 +43,23 @@ expect(!source.includes("May 2025 to present"), "UnitedHealth still marked curre
 expect(!source.includes("Dec 2022 to Jul 2024"), "old Worksmart dates still present");
 expect(!source.includes("Software Engineer, ML & Data Systems"), "old Worksmart title still present");
 
+expect(!source.includes("500 ms"), "old SmartSpend p95 is still in the site copy");
+expect(!source.includes("200 ms"), "old SmartSpend p95 is still in the site copy");
+expect(!source.includes("0.94 MRR"), "old SmartSpend MRR is still in the site copy");
+expect(!/68 (cases|test)/.test(source), "old SmartSpend test count is still in the site copy");
+
 for (const fact of [
-  "95%",
-  "0.94",
-  "500 ms",
-  "200 ms",
+  "0.95",
+  "0.93",
+  "0.938",
+  "0.30 to 0.70",
+  "14.4 ms",
+  "25.9 ms",
+  "3.5 ms",
+  "14.8 ms",
+  "1.7 ms",
+  "104 unit",
+  "5 Testcontainers",
   "11,074",
   "Scholarship Auditions",
   "Oct 2026 – Present",

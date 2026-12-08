@@ -5,7 +5,7 @@ import { Header } from "@/components/header";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, person, SITE_URL } from "@/content/site";
 import "./globals.css";
 
-const description = `${person.name} is a software engineer with an AI/ML focus. SmartSpend retrieval is 95% Hit@5 and 0.94 MRR.`;
+const description = `${person.name} is a software engineer with an AI/ML focus. SmartSpend retrieval is 0.95 Hit@5 and 0.938 MRR.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
