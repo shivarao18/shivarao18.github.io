@@ -114,13 +114,14 @@ for (const fact of [
   "3.8",
   "SmartSpend",
   "90%",
-  "500 ms",
-  "200 ms",
+  "25.9 ms to 3.5 ms",
   "ASEE",
   "7.3 GB",
 ]) {
   expect(text.includes(fact), `resume PDF missing: ${fact}`);
 }
+expect(!text.includes("500 ms"), "resume PDF still has the old p95");
+expect(!text.includes("200 ms"), "resume PDF still has the old p95");
 expect(!text.includes("shivathummanapalli13@gmail.com"), "resume PDF still has the old contact email");
 expect(!text.includes(blockedEmail), "resume PDF has a forbidden email");
 expect(!/UnitedHealth Group[\s\S]{0,80}Present/.test(text), "resume PDF still marks UnitedHealth as present");
