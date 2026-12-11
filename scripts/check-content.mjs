@@ -47,6 +47,12 @@ expect(!source.includes("500 ms"), "old SmartSpend p95 is still in the site copy
 expect(!source.includes("200 ms"), "old SmartSpend p95 is still in the site copy");
 expect(!source.includes("0.94 MRR"), "old SmartSpend MRR is still in the site copy");
 expect(!/68 (cases|test)/.test(source), "old SmartSpend test count is still in the site copy");
+expect(!source.includes("11,074"), "old Locust request count is still in the site copy");
+expect(!source.includes("6 ms"), "mock Locust median is still in the site copy");
+expect(!/Locust/i.test(source), "Locust mock-backend claim is still in the site copy");
+expect(!source.includes("GPU benchmark in progress"), "placeholder GPU benchmark claim remains");
+expect(!source.includes("No accuracy claims"), "placeholder accuracy disclaimer remains");
+expect(!source.includes("In progress"), "SLM project is still marked in progress");
 
 for (const fact of [
   "0.95",
@@ -60,7 +66,25 @@ for (const fact of [
   "1.7 ms",
   "104 unit",
   "5 Testcontainers",
-  "11,074",
+  "86.4%",
+  "84.6%",
+  "89.4%",
+  "81.9%",
+  "99.9%",
+  "0.596s",
+  "1.033s",
+  "19.7 req/s",
+  "$0.010",
+  "1,073 tok/s",
+  "vLLM 0.10.2",
+  "xgrammar",
+  "Qwen2.5-3B-Instruct",
+  "Qwen2.5-7B-Instruct",
+  "RTX PRO 4500",
+  "Dec 10, 2026",
+  "about 90 ms",
+  "83.2%",
+  "15k train",
   "Scholarship Auditions",
   "Oct 2026 – Present",
   "UnitedHealth Group",
@@ -75,8 +99,6 @@ for (const fact of [
   "Guru Ghasidas Vishwavidyalaya",
   "Jul 2020 – May 2024",
   "GPA 3.8",
-  "GPU benchmark in progress",
-  "In progress",
   "90%+",
   "~7.3 GB",
 ]) {
