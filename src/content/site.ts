@@ -78,7 +78,10 @@ export const proof = [
   { value: "0.95 Hit@5", detail: "SmartSpend retrieval" },
   { value: "0.938 MRR", detail: "SmartSpend retrieval" },
   { value: "25.9 ms to 3.5 ms", detail: "SmartSpend summary p95, about 7x" },
-  { value: "32 to 1", detail: "Model calls in a burst. Locust: 11,074 requests, 0 failures" },
+  {
+    value: "86.4% BFCL AST",
+    detail: "QLoRA 3B on 1,000 held-out rows. 4.5 points above the 7B baseline, about 2x lower p50",
+  },
 ] as const;
 
 export const roles: Role[] = [
@@ -202,49 +205,96 @@ export const projects: Project[] = [
     index: "03",
     title: "SLM tool-calling fine-tune and vLLM serving",
     summary:
-      "In progress. QLoRA fine-tune of Qwen2.5-3B, served with vLLM guided JSON behind FastAPI and a Redis single-flight lock. No accuracy claims: GPU eval numbers are not measured yet.",
+      "QLoRA fine-tune of Qwen2.5-3B-Instruct on Salesforce/xlam-function-calling-60k (15k train / 1k val / 1k test), served with vLLM 0.10.2 and xgrammar behind FastAPI and Redis. 86.4% BFCL AST on 1,000 held-out rows, 4.5 points above Qwen2.5-7B-Instruct at about 2x lower p50 latency.",
     problem:
-      "A small tool-calling model needs a stratified fine-tune, loss that ignores the prompt, and a serving path that does not stampede the GPU when the same request arrives many times at once.",
+      "A 3B tool-calling model has to select the right call and arguments, not only emit valid JSON, and it has to do that faster than a larger model. Identical requests arriving together should not stampede the GPU.",
     approach: [
-      "QLoRA fine-tune of Qwen2.5-3B on a 15k stratified slice of xlam-function-calling-60k. Total variation from the source strata is 0.015.",
-      "Completion-only loss masking, verified on all 17k rows.",
-      "vLLM serves the model with guided JSON decoding behind a FastAPI gateway.",
-      "A Redis single-flight lock collapses identical in-flight calls. In a burst test it cut backend model calls from 32 to 1.",
-      "A BFCL-style 4-way eval harness is included. Accuracy and latency are a GPU benchmark in progress, so this page claims no accuracy or latency numbers.",
+      "QLoRA fine-tune of Qwen2.5-3B-Instruct on Salesforce/xlam-function-calling-60k: 15k train, 1k validation, and 1k test.",
+      "Six setups are scored on the 1,000 held-out test rows with greedy decoding and batch size 1. The base 3B, the fine-tune, and Qwen2.5-7B-Instruct each run prompt-only and with xgrammar EBNF guided decoding.",
+      "vLLM 0.10.2 serves the fine-tuned model behind a FastAPI gateway on an RTX PRO 4500 Blackwell (Dec 10, 2026). Gateway overhead is about 3–5 ms.",
+      "A Redis single-flight lock collapses identical in-flight calls. 32 identical concurrent requests become one model call, and a warm cache repeat returns in about 90 ms.",
     ],
-    stack: ["Python", "PyTorch", "PEFT/QLoRA", "TRL", "vLLM", "FastAPI", "Redis"],
+    stack: ["Python", "PyTorch", "PEFT/QLoRA", "vLLM", "xgrammar", "FastAPI", "Redis"],
     results: [
       {
-        label: "Status",
-        value: "In progress",
-        detail: "GPU eval numbers are not measured yet. This page claims no accuracy.",
+        label: "BFCL AST accuracy",
+        value: "86.4%",
+        detail:
+          "QLoRA 3B, prompt-only, on 1,000 held-out rows with greedy decoding and batch size 1. It beats Qwen2.5-7B-Instruct (81.9%) by 4.5 points at about 2x lower p50 latency (0.596s vs 1.033s). xgrammar EBNF guided decoding reaches 99.9% JSON valid and adds about 2.5x latency without improving AST over this prompt-only run.",
       },
       {
-        label: "Training slice",
-        value: "15k stratified rows",
-        detail: "0.015 total variation from the xlam-function-calling-60k source strata",
+        label: "Base 3B, prompt",
+        value: "79.9% BFCL AST",
+        detail:
+          "Qwen2.5-3B-Instruct. 98.7% JSON valid, 96.3% exact tool selection, 76.8% strict AST. 0.520s p50, 1.155s p95, 96.7 tok/s, about 34 ms TTFT p50.",
       },
       {
-        label: "Loss masking",
-        value: "Verified on all 17k rows",
-        detail: "Completion-only",
+        label: "Base 3B, EBNF",
+        value: "79.6% BFCL AST",
+        detail:
+          "Base 3B with xgrammar. 99.8% JSON valid, 96.0% tool selection, 76.2% strict AST. 1.409s p50, 3.723s p95, 32.4 tok/s.",
       },
       {
-        label: "Burst test",
-        value: "32 model calls to 1",
-        detail: "Redis single-flight lock",
+        label: "QLoRA 3B, prompt",
+        value: "86.4% BFCL AST",
+        detail:
+          "Fine-tuned 3B. 99.7% JSON valid, 98.7% exact tool selection, 84.6% strict AST. 0.596s p50, 1.263s p95, 83.3 tok/s, about 52 ms TTFT p50.",
       },
       {
-        label: "Locust",
-        value: "11,074 requests, 0 failures",
+        label: "QLoRA 3B, EBNF",
+        value: "85.9% BFCL AST",
+        detail:
+          "Fine-tuned 3B with xgrammar. 99.9% JSON valid, 98.7% tool selection, 83.7% strict AST. 1.477s p50, 3.683s p95, 31.4 tok/s.",
       },
       {
-        label: "Accuracy",
-        value: "GPU benchmark in progress",
+        label: "7B, prompt",
+        value: "81.9% BFCL AST",
+        detail:
+          "Qwen2.5-7B-Instruct. 99.6% JSON valid, 97.5% tool selection, 80.2% strict AST. 1.033s p50, 2.246s p95, 48.4 tok/s, about 70 ms TTFT p50.",
       },
       {
-        label: "Latency",
-        value: "GPU benchmark in progress",
+        label: "7B, EBNF",
+        value: "82.1% BFCL AST",
+        detail: "7B with xgrammar. 99.7% JSON valid, 97.8% tool selection, 80.2% strict AST. 1.960s p50, 4.643s p95, 23.9 tok/s.",
+      },
+      {
+        label: "Execution-equivalent AST",
+        value: "89.4%",
+        detail:
+          "Default arguments filled on both sides before comparing. Base 3B was 83.4%. The fine-tune is 6.0 points higher: a 36% error reduction, and a 32% error reduction under strict scoring.",
+      },
+      {
+        label: "Concurrency 1",
+        value: "1.50 req/s",
+        detail:
+          "FastAPI gateway to vLLM 0.10.2, QLoRA prompt-only, unique real prompts. 82 tok/s, 599 ms p50, 1.32s p95, 1.73s p99, $0.133 per 1,000 requests.",
+      },
+      {
+        label: "Concurrency 8",
+        value: "9.34 req/s",
+        detail: "508 tok/s, 769 ms p50, 1.61s p95, 2.12s p99, $0.021 per 1,000 requests.",
+      },
+      {
+        label: "Concurrency 32",
+        value: "19.7 req/s",
+        detail: "1,073 tok/s, 1.40s p50, 2.99s p95, 3.81s p99, 0 errors, $0.010 per 1,000 requests.",
+      },
+      {
+        label: "Single-flight",
+        value: "32 calls to 1",
+        detail: "Redis collapses 32 identical concurrent requests into one model call. A warm cache repeat returns in about 90 ms.",
+      },
+      {
+        label: "Error buckets",
+        value: "136 vs 201 base",
+        detail:
+          "QLoRA failures against the base 3B. Fixed 89, regressed 24. Semantic wrong values 47, extra default args 21, extra non-default args 19, gold label noise 14, missing default args 9, format-only 9, wrong tool 7, wrong call count 3, other missing args 4, invalid JSON 2, token cap 1.",
+      },
+      {
+        label: "Parallel calls",
+        value: "83.2%",
+        detail:
+          "QLoRA AST on parallel tool calls, against 90.2% on single calls. The 7B baseline is 78.3% on parallel calls. This remains the hardest slice.",
       },
     ],
     links: [
